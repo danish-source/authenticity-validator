@@ -1,0 +1,28 @@
+services:
+  # Backend Service
+  - type: web
+    name: authenticity-validator-backend
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false  # You'll set this manually in Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false  # You'll set this after frontend is deployed
+
+  # Frontend Service
+  - type: web
+    name: authenticity-validator-frontend
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false  # You'll set this to your backend URL after deployment
